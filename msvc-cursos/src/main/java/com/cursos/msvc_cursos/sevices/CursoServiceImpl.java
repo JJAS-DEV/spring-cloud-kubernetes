@@ -157,5 +157,11 @@ public class CursoServiceImpl implements CursoService {
         // TODO Auto-generated method stub
     }
 
+    @Override
+    @Transactional
+    public void eliminarCursoUsuarioPorId(Long id) {
+        // TODO Auto-generated method stub
+        cursoRepository.eliminarCursoUsuarioPorId(id);}
+
   
 }

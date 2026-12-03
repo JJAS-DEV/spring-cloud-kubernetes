@@ -8,12 +8,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.docker.msvc_usuarios.Entity.Usuario;
+import com.docker.msvc_usuarios.clients.CursoClientRest;
 import com.docker.msvc_usuarios.repositories.UsuarioRepositry;
 
 @Service 
 public class UsurioServiceImpl implements UsuarioService {
     @Autowired 
     private  UsuarioRepositry usuarioRepositry;
+
+    @Autowired 
+    CursoClientRest cursoClientRest;
 
    
 
@@ -39,6 +43,7 @@ public class UsurioServiceImpl implements UsuarioService {
     @Transactional
     public void deleteUsuario(Long id) {
         usuarioRepositry.deleteById(id);
+        cursoClientRest.eliminarCursoUsuarioPorId(id);
     }
 
     @Override

@@ -15,6 +15,7 @@ public interface CursoService {
     Curso guardar(Curso curso);
 
     void eliminar(Long id);
+    void eliminarCursoUsuarioPorId(Long id);
 
     Optional<Curso> porIdwithUsuarios(Long id);
 
