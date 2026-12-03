@@ -20,5 +20,6 @@ public interface UsuarioService {
     boolean existsByEmail(String email);
 
     Optional<Usuario> porEmail(String email);
+    List<Usuario> listarPorIds(Iterable<Long> ids);
 
 }

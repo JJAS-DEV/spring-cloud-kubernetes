@@ -94,6 +94,12 @@ public class UsuarioControllers {
         }
     }
 
+
+    @GetMapping("/usuarios-curso")
+    public ResponseEntity<?> obtenerAlummnosPorCurso(@RequestParam List<Long> ids) {
+        return ResponseEntity.ok(usuarioservice.listarPorIds(ids));
+    }
+    
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         Optional<Usuario> usuarioOptional = usuarioservice.getUsuarioById(id);
@@ -112,5 +118,9 @@ public class UsuarioControllers {
         });
         return ResponseEntity.badRequest().body(errores);
     }
+
+
+
+
 
 }

@@ -36,7 +36,7 @@ public class CursoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<?> porId(@PathVariable Long id) {
-        return cursoService.porId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+        return cursoService.porIdwithUsuarios(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
@@ -111,7 +111,7 @@ public class CursoController {
 
         return ResponseEntity.notFound().build();
     }
-    @PostMapping("/eliminar-usuario/{cursoId}")
+    @DeleteMapping("/eliminar-usuario/{cursoId}")
 
     public ResponseEntity<?> eliminarUsuariocurso(@RequestBody Usuario usuario, @PathVariable Long cursoId) {
         Optional<Usuario> o = null;

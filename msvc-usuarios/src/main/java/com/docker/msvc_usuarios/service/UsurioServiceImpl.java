@@ -63,6 +63,13 @@ public class UsurioServiceImpl implements UsuarioService {
         // TODO Auto-generated method stub
     }
 
+    @Override
+    public List<Usuario> listarPorIds(Iterable<Long> ids) {
+        // TODO Auto-generated method stub
+
+        return (List<Usuario>) usuarioRepositry.findAllById(ids);
+    }
+
   
 
 }

@@ -3,6 +3,7 @@ package com.cursos.msvc_cursos.sevices;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -33,7 +34,6 @@ public class CursoServiceImpl implements CursoService {
 
     @Autowired
 
-    private CursoService cursoService;
 
     @Override
     @Transactional(readOnly = true)
@@ -60,6 +60,7 @@ public class CursoServiceImpl implements CursoService {
     }
 
     @Override
+    @Transactional 
     public Optional<Usuario> asignarUsuario(Usuario usuario, Long idCurso) {
 
         Optional<Curso> o = cursoRepository.findById(idCurso);
@@ -89,6 +90,8 @@ public class CursoServiceImpl implements CursoService {
         Optional<Curso> o = cursoRepository.findById(cursoId);
         if (o.isPresent()) {
             Usuario usuarioMsvc = clientRest.crear(usuario);
+
+            System.out.println("usuario creado en msvc-usuarios: " + usuarioMsvc.getId() + " " + usuarioMsvc.getNombre());
 
             Curso curso = o.get();
             CursoUsuario cursoUsuario = new CursoUsuario();
@@ -127,6 +130,30 @@ public class CursoServiceImpl implements CursoService {
         }
 
         return Optional.empty();
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    @Transactional (readOnly = true)
+    public Optional<Curso> porIdwithUsuarios(Long id) {
+
+        Optional<Curso> o = cursoRepository.findById(id);
+        if (o.isPresent()) {
+            
+            Curso curso = o.get();
+            if (!curso.getCursoUsuarios().isEmpty()) {
+                List<Long> ids = curso.getCursoUsuarios().stream().map(cu -> cu.getUsuarioId())
+                .collect(Collectors.toList());
+                List<Usuario> usuarios = clientRest.obtenerAlummnosPorCurso(ids);
+                curso.setUsuarios(usuarios);
+            }
+            return Optional.of(curso);
+        }
+
+
+
+        return Optional.empty();
+
         // TODO Auto-generated method stub
     }
 
