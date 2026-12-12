@@ -1,12 +1,25 @@
-FROM openjdk:28-ea-21-jdk-bookworm
+FROM eclipse-temurin:21-jdk
 
-WORKDIR /app
+WORKDIR /app/msvc-usuarios
+
+COPY ./pom.xml /app
+
+COPY ./msvc-usuarios/.mvn ./.mvn
+COPY ./msvc-usuarios/mvnw .
+COPY ./msvc-usuarios/pom.xml .
+
+RUN ./mvnw clean package \
+    -Dmaven.test.skip=true \
+    -Dspring-boot.repackage.skip=true \
+    && rm -rf ./target/
 
 
+    # RUN ./mvnw dependency:go-offline
 
-COPY ./target/msvc-usuarios-0.0.1-SNAPSHOT.jar .
+COPY ./msvc-usuarios/src ./src
+
+RUN ./mvnw clean package -DskipTests
 
 EXPOSE 8001
 
-ENTRYPOINT ["java", "-jar", "msvc-usuarios-0.0.1-SNAPSHOT.jar"]
-
+ENTRYPOINT ["java","-jar","./target/msvc-usuarios-0.0.1-SNAPSHOT.jar"]

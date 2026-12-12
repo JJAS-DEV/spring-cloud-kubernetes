@@ -62,7 +62,7 @@ public class UsuarioControllers {
         
                 }
         if (!usuario.getEmail().isEmpty()&&usurioServiceImpl.findByEmail(usuario.getEmail()).isPresent()) {
-            return ResponseEntity.badRequest().body(Collections.singletonMap("errores", "correo registrado "));
+            return ResponseEntity.badRequest().body(Collections.singletonMap("errores", "ya existe!!! correo registrado "));
         }
         return ResponseEntity.ok(usuarioservice.saveUsuario(usuario));
         // TODO: process POST request
@@ -83,7 +83,7 @@ public class UsuarioControllers {
             Usuario usuarioExistente = usuarioOptional.get();
             
         if (!usuario.getEmail().isEmpty()&& !usuario.getEmail().equalsIgnoreCase(usuarioExistente.getEmail())&&usurioServiceImpl.findByEmail(usuario.getEmail()).isPresent()) {
-            return ResponseEntity.badRequest().body(Collections.singletonMap("errores", "correo registrado "));
+            return ResponseEntity.badRequest().body(Collections.singletonMap("errores", "correo registrado!! !!"));
         }  
             
             usuarioExistente.setNombre(usuario.getNombre());
