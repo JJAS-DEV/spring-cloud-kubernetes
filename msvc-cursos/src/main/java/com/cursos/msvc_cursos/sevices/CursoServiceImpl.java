@@ -22,7 +22,7 @@ import com.cursos.msvc_cursos.entity.CursoUsuario;
 import com.cursos.msvc_cursos.models.Usuario;
 import com.cursos.msvc_cursos.repository.CursoRepository;
 
-import feign.FeignException;
+
 
 @Service
 public class CursoServiceImpl implements CursoService {
