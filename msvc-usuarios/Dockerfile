@@ -1,4 +1,5 @@
-FROM eclipse-temurin:21-jdk
+#le damos un nombre para ejecutar cosas
+FROM eclipse-temurin:21-jdk-alpine as builder
 
 WORKDIR /app/msvc-usuarios
 
@@ -20,6 +21,13 @@ COPY ./msvc-usuarios/src ./src
 
 RUN ./mvnw clean package -DskipTests
 
+FROM  eclipse-temurin:21-jdk-alpine  
+
+WORKDIR /app
+
+
+COPY --from=builder /app/msvc-usuarios/target/msvc-usuarios-0.0.1-SNAPSHOT.jar .
+
 EXPOSE 8001
 
-ENTRYPOINT ["java","-jar","./target/msvc-usuarios-0.0.1-SNAPSHOT.jar"]
+CMD ["java","-jar","msvc-usuarios-0.0.1-SNAPSHOT.jar"]

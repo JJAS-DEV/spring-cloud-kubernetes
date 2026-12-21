@@ -83,7 +83,7 @@ public class UsuarioControllers {
             Usuario usuarioExistente = usuarioOptional.get();
             
         if (!usuario.getEmail().isEmpty()&& !usuario.getEmail().equalsIgnoreCase(usuarioExistente.getEmail())&&usurioServiceImpl.findByEmail(usuario.getEmail()).isPresent()) {
-            return ResponseEntity.badRequest().body(Collections.singletonMap("errores", "correo registrado!! !!"));
+            return ResponseEntity.badRequest().body(Collections.singletonMap("errores", "Correo Registrado!! !!"));
         }  
             
             usuarioExistente.setNombre(usuario.getNombre());
@@ -93,6 +93,7 @@ public class UsuarioControllers {
             return ResponseEntity.notFound().build(); // or throw an exception, or return a default value
         }
     }
+    
 
 
     @GetMapping("/usuarios-curso")
